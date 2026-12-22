@@ -9,12 +9,12 @@ import {
   renderMore,
   renderPapers,
   renderReport,
-  renderSettings,
-  renderStats
+  renderSettings
 } from './views/more.js';
 import { renderOverview } from './views/overview.js';
 import { renderPlan } from './views/plan.js';
 import { renderProgress } from './views/progress.js';
+import { renderStats } from './views/stats.js';
 import { renderToday } from './views/today.js';
 
 let currentRoute = 'overview';
@@ -124,7 +124,7 @@ function render() {
       renderToday(main, ctx);
       break;
     case 'focus':
-      renderFocus(main, ctx);
+      renderFocus(main, ctx, currentRouteOpts);
       break;
     case 'progress':
       renderProgress(main, ctx, currentRouteOpts);
