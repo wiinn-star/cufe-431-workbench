@@ -28,7 +28,7 @@ export function renderMore(container, ctx) {
     { id: 'report', title: '周报', desc: '本周学了什么，一键复制复盘' },
     { id: 'progress-kp', title: '知识库', desc: '标记每个知识点的掌握状态' },
     { id: 'mistakes', title: '错题本', desc: `未弄懂 ${unmastered} 道 · 支持导PDF` },
-    { id: 'stats', title: '统计', desc: '专注总时长、科目分布' },
+    { id: 'stats', title: '统计与复盘', desc: '时间轴、饼图、热力图、日/周/月/年' },
     { id: 'papers', title: '套卷', desc: `真题和模拟题分数记录 (${state.papers.length}套)` },
     { id: 'settings', title: '设置与学校', desc: '换学校主题、目标分、导出备份' }
   ];
