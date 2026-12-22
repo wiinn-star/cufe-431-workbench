@@ -1,0 +1,18 @@
+{
+  "name": "考研工作台 · 中财431",
+  "short_name": "考研工作台",
+  "description": "中央财经大学431金融专硕专属手账风考研工作台（政治+英语一+数三+431）",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#10448A",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
