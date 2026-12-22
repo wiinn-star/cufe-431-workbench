@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cufe-431-workbench-v4';
+const CACHE_NAME = 'cufe-431-workbench-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -20,6 +20,7 @@ const ASSETS = [
   './js/views/focus.js',
   './js/views/progress.js',
   './js/views/mistakes.js',
+  './js/views/stats.js',
   './js/views/more.js'
 ];
 
