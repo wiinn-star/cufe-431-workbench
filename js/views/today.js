@@ -70,6 +70,7 @@ export function renderToday(container, ctx) {
                   <div class="todo-text" style="flex:1; font-size:14px;">
                     <span class="todo-tag">${SUBJECT_MAP[t.subjectId]?.shortName || '通用'}</span>${escapeHtml(t.text)}
                   </div>
+                  ${!t.done ? `<button class="btn btn-sm" data-focus-todo="${t.id}" style="padding:2px 8px; font-size:11.5px; flex-shrink:0;" title="以此待办开始专注">▶</button>` : ''}
                   <button class="todo-del" data-del-todo="${t.id}" aria-label="删除">✕</button>
                 </div>
               `
@@ -122,12 +123,16 @@ export function renderToday(container, ctx) {
     </div>
 
     <div class="nb-card">
-      <div style="font-weight:800; font-size:15px; margin-bottom:10px;">补录专注时间</div>
-      <div style="display:grid; grid-template-columns: 1fr 90px auto; gap:8px; align-items:center;">
+      <div style="font-weight:800; font-size:15px; margin-bottom:10px;">补录专注时间（同步记入时间轴）</div>
+      <div style="display:grid; grid-template-columns: 1fr 90px; gap:8px; margin-bottom:8px;">
         <select id="manual-subj" class="select">
           ${SUBJECTS.map((s) => `<option value="${s.id}">${s.name}</option>`).join('')}
         </select>
         <input type="number" id="manual-mins" class="input" value="45" min="5" max="600" placeholder="分钟" />
+      </div>
+      <div style="display:grid; grid-template-columns: 112px 1fr auto; gap:8px; align-items:center;">
+        <input type="time" id="manual-start" class="input" title="开始时间（可选）" />
+        <input type="text" id="manual-note" class="input" placeholder="学习内容（可选，如 1000题）" />
         <button class="btn btn-primary" id="btn-manual-log">补录</button>
       </div>
     </div>
@@ -192,6 +197,14 @@ export function renderToday(container, ctx) {
     };
   });
 
+  container.querySelectorAll('[data-focus-todo]').forEach((el) => {
+    el.onclick = () => {
+      const item = state.todos.find((t) => t.id === el.dataset.focusTodo);
+      if (!item) return;
+      ctx.navigate('focus', { subjectId: item.subjectId, taskTitle: item.text });
+    };
+  });
+
   container.querySelectorAll('[data-del-todo]').forEach((el) => {
     el.onclick = async () => {
       await db.delete('todos', el.dataset.delTodo);
@@ -214,13 +227,29 @@ export function renderToday(container, ctx) {
   container.querySelector('#btn-manual-log').onclick = async () => {
     const subjId = container.querySelector('#manual-subj').value;
     const mins = parseInt(container.querySelector('#manual-mins').value, 10);
+    const startClock = container.querySelector('#manual-start').value;
+    const note = container.querySelector('#manual-note').value.trim();
     if (!mins || mins <= 0) return showToast('请输入有效分钟数');
+
+    let endedAt = Date.now();
+    let startedAt = endedAt - mins * 60000;
+    if (startClock) {
+      const [hh, mm] = startClock.split(':').map(Number);
+      const d = new Date();
+      d.setHours(hh, mm, 0, 0);
+      startedAt = d.getTime();
+      endedAt = startedAt + mins * 60000;
+    }
+
     await db.put('focusSessions', {
       id: uid('focus'),
       subjectId: subjId,
+      taskTitle: note || '补录专注学习',
       minutes: mins,
       mode: 'manual',
       date: today,
+      startedAt,
+      endedAt,
       createdAt: Date.now()
     });
     showToast(`已补录 ${mins} 分钟专注记录`);
