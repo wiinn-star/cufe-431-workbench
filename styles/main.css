@@ -1267,6 +1267,336 @@ html, body {
   color: var(--ink-muted);
 }
 
+/* Focus Task Input */
+.focus-task-input {
+  width: 100%;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  outline: none;
+}
+
+.focus-task-input::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Ultra Data Review & Stats */
+.period-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.period-tab {
+  padding: 6px 0;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.period-tab.active {
+  background: var(--theme-primary);
+  color: #fff;
+}
+
+.period-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stats-kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.stats-kpi {
+  margin-bottom: 0;
+  padding: 11px 13px;
+}
+
+.stats-kpi-label {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.stats-kpi-val {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--theme-primary);
+  margin-top: 2px;
+}
+
+.stats-kpi-val span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-left: 2px;
+}
+
+/* Donut Pie Chart */
+.donut-layout {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.donut-svg {
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+}
+
+.donut-legend {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.donut-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+/* Stacked Trend Bar Chart */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 150px;
+  padding-top: 12px;
+}
+
+.bar-chart.dense {
+  gap: 2px;
+}
+
+.bar-col {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.bar-val {
+  font-size: 10px;
+  color: var(--ink-muted);
+  height: 14px;
+  line-height: 14px;
+  margin-bottom: 2px;
+}
+
+.bar-stack-wrap {
+  width: 100%;
+  max-width: 24px;
+  height: 108px;
+  background: #F1ECE4;
+  border-radius: 6px 6px 2px 2px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.bar-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 4px 4px 0 0;
+  overflow: hidden;
+  transition: height 0.25s ease;
+}
+
+.bar-label {
+  font-size: 10px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+  height: 14px;
+  white-space: nowrap;
+}
+
+/* Daily Timeline */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 46px 18px 1fr;
+  gap: 8px;
+  align-items: stretch;
+  padding-bottom: 12px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item:last-child .timeline-line {
+  display: none;
+}
+
+.timeline-time {
+  font-size: 12px;
+  font-weight: 800;
+  text-align: right;
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timeline-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.timeline-line {
+  width: 2px;
+  flex: 1;
+  background: var(--border-soft);
+  margin-top: 4px;
+}
+
+.timeline-card {
+  background: var(--bg-soft);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+/* Monthly Heatmap */
+.hm-weekdays, .hm-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.hm-weekdays {
+  text-align: center;
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+
+.hm-cell {
+  aspect-ratio: 1;
+  border-radius: 7px;
+  border: 1.5px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  color: var(--ink);
+}
+
+.hm-empty {
+  background: transparent;
+  cursor: default;
+}
+
+.hm-lv-0 { background: #EFECE6; color: var(--ink-muted); }
+.hm-lv-1 { background: #C7DCF6; color: #0A2E61; }
+.hm-lv-2 { background: #7FB0EC; color: #0A2E61; }
+.hm-lv-3 { background: #2D6CC0; color: #fff; }
+.hm-lv-4 { background: #0E3A78; color: #fff; }
+
+.hm-selected {
+  border-color: var(--border) !important;
+  box-shadow: 0 0 0 1.5px var(--border);
+}
+
+.hm-today {
+  outline: 2px dashed var(--theme-accent);
+  outline-offset: -3px;
+}
+
+.hm-legend {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.hm-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* Peak Hours Analysis */
+.peak-row {
+  display: grid;
+  grid-template-columns: 76px 1fr 78px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.peak-row:last-child {
+  margin-bottom: 0;
+}
+
+.peak-label {
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.peak-track {
+  height: 11px;
+  background: #EFECE6;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+}
+
+.peak-fill {
+  height: 100%;
+  background: #7FB0EC;
+  border-radius: 999px;
+}
+
+.peak-fill.is-best {
+  background: var(--theme-primary);
+}
+
+.peak-val {
+  text-align: right;
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
 /* Print Stylesheet for A4 Mistake Book Export */
 @media print {
   body { background: #fff !important; }
