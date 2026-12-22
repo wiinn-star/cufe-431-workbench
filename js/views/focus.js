@@ -13,6 +13,8 @@ const MODES = [
 const timerState = {
   mode: 'p25',
   subjectId: 'finance431',
+  taskTitle: '',
+  startedAt: null,
   running: false,
   remainingSec: 25 * 60,
   elapsedSec: 0,
@@ -26,7 +28,9 @@ function formatClock(sec) {
   return `${m}:${s}`;
 }
 
-export function renderFocus(container, ctx) {
+export function renderFocus(container, ctx, opts = {}) {
+  if (opts.subjectId && !timerState.running) timerState.subjectId = opts.subjectId;
+  if (opts.taskTitle && !timerState.running) timerState.taskTitle = opts.taskTitle;
   const { state, refresh, showToast, navigate } = ctx;
   const today = todayStr();
   const todaySessions = state.focusSessions.filter((s) => s.date === today);
@@ -51,6 +55,9 @@ export function renderFocus(container, ctx) {
           ${SUBJECTS.map(
             (s) => `<button class="focus-pill ${timerState.subjectId === s.id ? 'active' : ''}" data-subj="${s.id}">${s.shortName}</button>`
           ).join('')}
+        </div>
+        <div style="width:100%; max-width:300px; margin-bottom:4px;">
+          <input id="focus-task-input" class="focus-task-input" placeholder="本次专注内容（可选，会记入时间轴）" value="${timerState.taskTitle.replace(/"/g, '&quot;')}" />
         </div>
       `
       }
@@ -84,14 +91,20 @@ export function renderFocus(container, ctx) {
 
   const saveSession = async (mins) => {
     const validMins = Math.max(1, Math.round(mins));
+    const endedAt = Date.now();
+    const startedAt = timerState.startedAt || endedAt - validMins * 60000;
     await db.put('focusSessions', {
       id: uid('focus'),
       subjectId: timerState.subjectId,
+      taskTitle: timerState.taskTitle.trim(),
       minutes: validMins,
       mode: timerState.mode,
       date: todayStr(),
-      createdAt: Date.now()
+      startedAt,
+      endedAt,
+      createdAt: endedAt
     });
+    timerState.startedAt = null;
     showToast(`太棒了！已记录 ${validMins} 分钟专注`);
     await refresh();
   };
@@ -109,7 +122,12 @@ export function renderFocus(container, ctx) {
     const modeObj = MODES.find((m) => m.id === timerState.mode);
     timerState.remainingSec = (modeObj?.minutes || 0) * 60;
     timerState.elapsedSec = 0;
+    timerState.startedAt = null;
   };
+
+  container.querySelector('#focus-task-input')?.addEventListener('input', (e) => {
+    timerState.taskTitle = e.target.value;
+  });
 
   container.querySelectorAll('[data-mode]').forEach((el) => {
     el.onclick = () => {
@@ -134,6 +152,7 @@ export function renderFocus(container, ctx) {
       return;
     }
     timerState.running = true;
+    if (!timerState.startedAt) timerState.startedAt = Date.now();
     timerState.intervalId = setInterval(async () => {
       timerState.elapsedSec += 1;
       if (timerState.mode !== 'stopwatch') {
