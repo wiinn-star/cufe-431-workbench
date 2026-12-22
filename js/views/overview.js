@@ -139,16 +139,16 @@ export function renderOverview(container, ctx) {
         <div class="dash-foot">本周新增 ${weekMistakes.length} 道 · 支持导PDF</div>
       </div>
 
-      <div class="nb-card dash-card clickable" data-go="report">
+      <div class="nb-card dash-card clickable" data-go="stats">
         <div class="dash-card-head">
-          <span class="dash-card-title">本周周报</span>
+          <span class="dash-card-title">数据复盘</span>
           <span class="dash-card-icon">${ICONS.report}</span>
         </div>
         <div class="dash-metric">
           <span class="dash-metric-big">${formatMinutesToHours(weekMins)}</span>
-          <span class="dash-metric-sub">小时</span>
+          <span class="dash-metric-sub">小时/周</span>
         </div>
-        <div class="dash-foot">${week.label} · 可复制复盘</div>
+        <div class="dash-foot">时间轴 · 饼图 · 热力图 · 趋势</div>
       </div>
 
       <div class="nb-card dash-card clickable" data-go="progress-kp">
