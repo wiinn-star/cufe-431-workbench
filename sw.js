@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cufe-431-workbench-v5';
+const CACHE_NAME = 'cufe-431-workbench-v6';
 const ASSETS = [
   './',
   './index.html',
